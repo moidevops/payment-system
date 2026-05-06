@@ -2,15 +2,16 @@
 const rates = require('../config/rates.json');
 
 function processPayment(amount, currency) {
-    const commission = rates[currency] || 0.02;
-    const total = amount * (1 + commission);
+    const commissionRate = rates[currency] || 0.02;
+    const commissionAmount = amount * commissionRate;
+    const total = amount + commissionAmount;
     return {
         amount: amount,
-        commission: amount * commission,
+        commission: commissionAmount,
         total: total,
         currency: currency
     };
 }
 
-
 module.exports = { processPayment };
+
